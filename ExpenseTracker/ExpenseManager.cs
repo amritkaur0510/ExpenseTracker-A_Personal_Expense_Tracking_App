@@ -13,7 +13,8 @@ namespace ExpenseTracker
 
         public ExpenseManager()
         {
-            string folder = AppDomain.CurrentDomain.BaseDirectory;
+            //string folder = AppDomain.CurrentDomain.BaseDirectory;
+            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\.."));
             filePath = Path.Combine(folder, "expenses.txt");
             receiptsFolder = Path.Combine(folder, "Receipts");
         }
