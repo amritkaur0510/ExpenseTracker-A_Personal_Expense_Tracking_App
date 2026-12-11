@@ -70,9 +70,6 @@ namespace ExpenseTracker
             {
                 if (e.Id == edited.Id)
                 {
-                  
-
-
                     e.Date = edited.Date;
                     e.Category = edited.Category;
                     e.Description = edited.Description;
