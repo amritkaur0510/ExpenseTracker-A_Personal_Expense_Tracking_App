@@ -22,7 +22,6 @@ namespace ExpenseTracker
         {
             tabExpense = new TabControl();
             tabManual = new TabPage();
-
             lblManualHeading = new Label();
             grpExpenseDetails = new GroupBox();
             lblDate = new Label();
@@ -33,15 +32,12 @@ namespace ExpenseTracker
             txtDescription = new TextBox();
             lblAmount = new Label();
             txtAmount = new TextBox();
-
             grpReceiptAttachment = new GroupBox();
             lblReceipt = new Label();
             btnBrowse = new Button();
             lblReceiptPath = new Label();
-
             btnCancel = new Button();
             btnSave = new Button();
-
             tabScan = new TabPage();
             btnSaveScannedExpense = new Button();
             lblScanHeading = new Label();
@@ -55,7 +51,6 @@ namespace ExpenseTracker
             btnUploadReceipt = new Button();
             lblUploadTitle = new Label();
             lblScanInstructions = new Label();
-
             tabExpense.SuspendLayout();
             tabManual.SuspendLayout();
             grpExpenseDetails.SuspendLayout();
@@ -63,38 +58,22 @@ namespace ExpenseTracker
             tabScan.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picReceipt).BeginInit();
             SuspendLayout();
-
             // 
-            // Form
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 246, 242);
-            ClientSize = new Size(760, 510);
-            Font = new Font("Segoe UI", 9F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = true;
-            Name = "AddExpenseForm";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Add Expense";
-
-            // 
-            // Tab control
+            // tabExpense
             // 
             tabExpense.Controls.Add(tabManual);
             tabExpense.Controls.Add(tabScan);
             tabExpense.Font = new Font("Segoe UI", 9F);
-            tabExpense.ItemSize = new Size(120, 32);
-            tabExpense.Location = new Point(8, 8);
+            tabExpense.ItemSize = new Size(368, 32);
+            tabExpense.Location = new Point(14, 15);
+            tabExpense.Margin = new Padding(6, 6, 6, 6);
             tabExpense.Name = "tabExpense";
             tabExpense.SelectedIndex = 0;
-            tabExpense.Size = new Size(744, 494);
+            tabExpense.Size = new Size(1382, 1054);
             tabExpense.SizeMode = TabSizeMode.Fixed;
             tabExpense.TabIndex = 0;
-
             // 
-            // Manual Entry tab
+            // tabManual
             // 
             tabManual.BackColor = Color.FromArgb(247, 246, 242);
             tabManual.Controls.Add(lblManualHeading);
@@ -102,27 +81,27 @@ namespace ExpenseTracker
             tabManual.Controls.Add(grpReceiptAttachment);
             tabManual.Controls.Add(btnCancel);
             tabManual.Controls.Add(btnSave);
-            tabManual.Location = new Point(4, 36);
+            tabManual.Location = new Point(8, 40);
+            tabManual.Margin = new Padding(6, 6, 6, 6);
             tabManual.Name = "tabManual";
-            tabManual.Padding = new Padding(3);
-            tabManual.Size = new Size(736, 454);
+            tabManual.Padding = new Padding(6, 6, 6, 6);
+            tabManual.Size = new Size(1366, 1006);
             tabManual.TabIndex = 0;
             tabManual.Text = "Manual Entry";
-
             // 
-            // Heading
+            // lblManualHeading
             // 
             lblManualHeading.AutoSize = true;
             lblManualHeading.Font = new Font("Segoe UI Semibold", 17F, FontStyle.Bold);
             lblManualHeading.ForeColor = Color.FromArgb(43, 52, 48);
-            lblManualHeading.Location = new Point(25, 17);
+            lblManualHeading.Location = new Point(46, 36);
+            lblManualHeading.Margin = new Padding(6, 0, 6, 0);
             lblManualHeading.Name = "lblManualHeading";
-            lblManualHeading.Size = new Size(191, 31);
+            lblManualHeading.Size = new Size(361, 62);
             lblManualHeading.TabIndex = 26;
             lblManualHeading.Text = "Add an expense";
-
             // 
-            // Expense Details section
+            // grpExpenseDetails
             // 
             grpExpenseDetails.BackColor = Color.FromArgb(251, 250, 247);
             grpExpenseDetails.Controls.Add(lblDate);
@@ -135,85 +114,105 @@ namespace ExpenseTracker
             grpExpenseDetails.Controls.Add(txtAmount);
             grpExpenseDetails.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             grpExpenseDetails.ForeColor = Color.FromArgb(63, 93, 75);
-            grpExpenseDetails.Location = new Point(25, 65);
+            grpExpenseDetails.Location = new Point(46, 139);
+            grpExpenseDetails.Margin = new Padding(6, 6, 6, 6);
             grpExpenseDetails.Name = "grpExpenseDetails";
-            grpExpenseDetails.Padding = new Padding(12);
-            grpExpenseDetails.Size = new Size(675, 237);
+            grpExpenseDetails.Padding = new Padding(22, 26, 22, 26);
+            grpExpenseDetails.Size = new Size(1254, 506);
             grpExpenseDetails.TabIndex = 30;
             grpExpenseDetails.TabStop = false;
             grpExpenseDetails.Text = "  Expense Details  ";
-
-            // Date
+            // 
+            // lblDate
+            // 
             lblDate.AutoSize = true;
             lblDate.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             lblDate.ForeColor = Color.FromArgb(70, 78, 73);
-            lblDate.Location = new Point(20, 36);
+            lblDate.Location = new Point(37, 77);
+            lblDate.Margin = new Padding(6, 0, 6, 0);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(34, 15);
+            lblDate.Size = new Size(66, 32);
             lblDate.TabIndex = 13;
             lblDate.Text = "Date";
-
+            // 
+            // dtpDate
+            // 
             dtpDate.Font = new Font("Segoe UI", 9.5F);
-            dtpDate.Location = new Point(20, 59);
+            dtpDate.Location = new Point(37, 126);
+            dtpDate.Margin = new Padding(6, 6, 6, 6);
             dtpDate.Name = "dtpDate";
-            dtpDate.Size = new Size(275, 24);
+            dtpDate.Size = new Size(507, 41);
             dtpDate.TabIndex = 14;
-
-            // Category
+            // 
+            // lblCategory
+            // 
             lblCategory.AutoSize = true;
             lblCategory.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             lblCategory.ForeColor = Color.FromArgb(70, 78, 73);
-            lblCategory.Location = new Point(345, 36);
+            lblCategory.Location = new Point(641, 77);
+            lblCategory.Margin = new Padding(6, 0, 6, 0);
             lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(58, 15);
+            lblCategory.Size = new Size(114, 32);
             lblCategory.TabIndex = 15;
             lblCategory.Text = "Category";
-
+            // 
+            // cmbCategory
+            // 
             cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.Font = new Font("Segoe UI", 9.5F);
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(345, 59);
+            cmbCategory.Location = new Point(641, 126);
+            cmbCategory.Margin = new Padding(6, 6, 6, 6);
             cmbCategory.Name = "cmbCategory";
-            cmbCategory.Size = new Size(295, 25);
+            cmbCategory.Size = new Size(544, 43);
             cmbCategory.TabIndex = 16;
-
-            // Description
+            // 
+            // lblDescription
+            // 
             lblDescription.AutoSize = true;
             lblDescription.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             lblDescription.ForeColor = Color.FromArgb(70, 78, 73);
-            lblDescription.Location = new Point(20, 103);
+            lblDescription.Location = new Point(37, 220);
+            lblDescription.Margin = new Padding(6, 0, 6, 0);
             lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(70, 15);
+            lblDescription.Size = new Size(137, 32);
             lblDescription.TabIndex = 17;
             lblDescription.Text = "Description";
-
+            // 
+            // txtDescription
+            // 
             txtDescription.BorderStyle = BorderStyle.FixedSingle;
             txtDescription.Font = new Font("Segoe UI", 9.5F);
-            txtDescription.Location = new Point(20, 126);
+            txtDescription.Location = new Point(37, 269);
+            txtDescription.Margin = new Padding(6, 6, 6, 6);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(620, 42);
+            txtDescription.Size = new Size(1150, 87);
             txtDescription.TabIndex = 18;
-
-            // Amount
+            // 
+            // lblAmount
+            // 
             lblAmount.AutoSize = true;
             lblAmount.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             lblAmount.ForeColor = Color.FromArgb(70, 78, 73);
-            lblAmount.Location = new Point(20, 187);
+            lblAmount.Location = new Point(37, 399);
+            lblAmount.Margin = new Padding(6, 0, 6, 0);
             lblAmount.Name = "lblAmount";
-            lblAmount.Size = new Size(53, 15);
+            lblAmount.Size = new Size(102, 32);
             lblAmount.TabIndex = 19;
             lblAmount.Text = "Amount";
-
+            // 
+            // txtAmount
+            // 
             txtAmount.BorderStyle = BorderStyle.FixedSingle;
             txtAmount.Font = new Font("Segoe UI", 10F);
-            txtAmount.Location = new Point(20, 208);
+            txtAmount.Location = new Point(37, 444);
+            txtAmount.Margin = new Padding(6, 6, 6, 6);
             txtAmount.Name = "txtAmount";
-            txtAmount.Size = new Size(180, 25);
+            txtAmount.Size = new Size(333, 43);
             txtAmount.TabIndex = 20;
-
             // 
-            // Receipt Attachment section
+            // grpReceiptAttachment
             // 
             grpReceiptAttachment.BackColor = Color.FromArgb(251, 250, 247);
             grpReceiptAttachment.Controls.Add(lblReceipt);
@@ -221,73 +220,85 @@ namespace ExpenseTracker
             grpReceiptAttachment.Controls.Add(lblReceiptPath);
             grpReceiptAttachment.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             grpReceiptAttachment.ForeColor = Color.FromArgb(63, 93, 75);
-            grpReceiptAttachment.Location = new Point(25, 313);
+            grpReceiptAttachment.Location = new Point(46, 668);
+            grpReceiptAttachment.Margin = new Padding(6, 6, 6, 6);
             grpReceiptAttachment.Name = "grpReceiptAttachment";
-            grpReceiptAttachment.Padding = new Padding(12);
-            grpReceiptAttachment.Size = new Size(675, 80);
+            grpReceiptAttachment.Padding = new Padding(22, 26, 22, 26);
+            grpReceiptAttachment.Size = new Size(1254, 171);
             grpReceiptAttachment.TabIndex = 31;
             grpReceiptAttachment.TabStop = false;
             grpReceiptAttachment.Text = "  Receipt Attachment  ";
-
+            // 
+            // lblReceipt
+            // 
             lblReceipt.AutoSize = true;
             lblReceipt.Font = new Font("Segoe UI", 9F);
             lblReceipt.ForeColor = Color.FromArgb(70, 78, 73);
-            lblReceipt.Location = new Point(20, 36);
+            lblReceipt.Location = new Point(37, 77);
+            lblReceipt.Margin = new Padding(6, 0, 6, 0);
             lblReceipt.Name = "lblReceipt";
-            lblReceipt.Size = new Size(116, 15);
+            lblReceipt.Size = new Size(290, 32);
             lblReceipt.TabIndex = 21;
             lblReceipt.Text = "Attach a receipt (optional)";
-
+            // 
+            // btnBrowse
+            // 
             btnBrowse.BackColor = Color.FromArgb(232, 235, 229);
             btnBrowse.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
             btnBrowse.FlatStyle = FlatStyle.Flat;
             btnBrowse.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             btnBrowse.ForeColor = Color.FromArgb(54, 76, 61);
-            btnBrowse.Location = new Point(335, 29);
+            btnBrowse.Location = new Point(622, 62);
+            btnBrowse.Margin = new Padding(6, 6, 6, 6);
             btnBrowse.Name = "btnBrowse";
-            btnBrowse.Size = new Size(95, 30);
+            btnBrowse.Size = new Size(176, 64);
             btnBrowse.TabIndex = 22;
             btnBrowse.Text = "Browse";
             btnBrowse.UseVisualStyleBackColor = false;
-
+            // 
+            // lblReceiptPath
+            // 
             lblReceiptPath.AutoSize = true;
             lblReceiptPath.Font = new Font("Segoe UI", 8.5F);
             lblReceiptPath.ForeColor = Color.FromArgb(117, 124, 118);
-            lblReceiptPath.Location = new Point(445, 37);
+            lblReceiptPath.Location = new Point(826, 79);
+            lblReceiptPath.Margin = new Padding(6, 0, 6, 0);
             lblReceiptPath.Name = "lblReceiptPath";
-            lblReceiptPath.Size = new Size(119, 15);
+            lblReceiptPath.Size = new Size(212, 31);
             lblReceiptPath.TabIndex = 23;
             lblReceiptPath.Text = "No receipt selected";
-
             // 
-            // Manual action buttons
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.FromArgb(232, 235, 229);
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9F);
+            btnCancel.ForeColor = Color.FromArgb(65, 73, 68);
+            btnCancel.Location = new Point(1105, 868);
+            btnCancel.Margin = new Padding(6, 6, 6, 6);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(195, 68);
+            btnCancel.TabIndex = 25;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // btnSave
             // 
             btnSave.BackColor = Color.FromArgb(63, 93, 75);
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(478, 407);
+            btnSave.Location = new Point(888, 868);
+            btnSave.Margin = new Padding(6, 6, 6, 6);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(105, 32);
+            btnSave.Size = new Size(195, 68);
             btnSave.TabIndex = 24;
             btnSave.Text = "Save Expense";
             btnSave.UseVisualStyleBackColor = false;
-
-            btnCancel.BackColor = Color.FromArgb(232, 235, 229);
-            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
-            btnCancel.FlatStyle = FlatStyle.Flat;
-            btnCancel.Font = new Font("Segoe UI", 9F);
-            btnCancel.ForeColor = Color.FromArgb(65, 73, 68);
-            btnCancel.Location = new Point(595, 407);
-            btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(105, 32);
-            btnCancel.TabIndex = 25;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = false;
-
             // 
-            // Scan Receipt tab - unchanged layout
+            // tabScan
             // 
             tabScan.BackColor = Color.FromArgb(247, 246, 242);
             tabScan.Controls.Add(btnSaveScannedExpense);
@@ -302,153 +313,187 @@ namespace ExpenseTracker
             tabScan.Controls.Add(btnUploadReceipt);
             tabScan.Controls.Add(lblUploadTitle);
             tabScan.Controls.Add(lblScanInstructions);
-            tabScan.Location = new Point(4, 36);
+            tabScan.Location = new Point(8, 40);
+            tabScan.Margin = new Padding(6, 6, 6, 6);
             tabScan.Name = "tabScan";
-            tabScan.Padding = new Padding(3);
-            tabScan.Size = new Size(736, 454);
+            tabScan.Padding = new Padding(6, 6, 6, 6);
+            tabScan.Size = new Size(1366, 1006);
             tabScan.TabIndex = 1;
             tabScan.Text = "Scan Receipt";
-
-            // Save scanned expense
+            // 
+            // btnSaveScannedExpense
+            // 
             btnSaveScannedExpense.BackColor = Color.FromArgb(63, 93, 75);
             btnSaveScannedExpense.FlatAppearance.BorderSize = 0;
             btnSaveScannedExpense.FlatStyle = FlatStyle.Flat;
             btnSaveScannedExpense.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             btnSaveScannedExpense.ForeColor = Color.White;
-            btnSaveScannedExpense.Location = new Point(595, 390);
+            btnSaveScannedExpense.Location = new Point(1105, 832);
+            btnSaveScannedExpense.Margin = new Padding(6, 6, 6, 6);
             btnSaveScannedExpense.Name = "btnSaveScannedExpense";
-            btnSaveScannedExpense.Size = new Size(105, 34);
+            btnSaveScannedExpense.Size = new Size(195, 73);
             btnSaveScannedExpense.TabIndex = 11;
             btnSaveScannedExpense.Text = "Save Expense";
             btnSaveScannedExpense.UseVisualStyleBackColor = false;
             btnSaveScannedExpense.Click += btnSaveScannedExpense_Click;
-
-            // Scan heading
+            // 
+            // lblScanHeading
+            // 
             lblScanHeading.AutoSize = true;
             lblScanHeading.Font = new Font("Segoe UI Semibold", 17F, FontStyle.Bold);
             lblScanHeading.ForeColor = Color.FromArgb(43, 52, 48);
-            lblScanHeading.Location = new Point(25, 19);
+            lblScanHeading.Location = new Point(46, 41);
+            lblScanHeading.Margin = new Padding(6, 0, 6, 0);
             lblScanHeading.Name = "lblScanHeading";
-            lblScanHeading.Size = new Size(133, 31);
+            lblScanHeading.Size = new Size(282, 62);
             lblScanHeading.TabIndex = 10;
             lblScanHeading.Text = "Scan receipt";
-
-            // Scan instructions
-            lblScanInstructions.AutoSize = true;
-            lblScanInstructions.Font = new Font("Segoe UI", 9F);
-            lblScanInstructions.ForeColor = Color.FromArgb(117, 124, 118);
-            lblScanInstructions.Location = new Point(28, 56);
-            lblScanInstructions.Name = "lblScanInstructions";
-            lblScanInstructions.Size = new Size(394, 15);
-            lblScanInstructions.TabIndex = 0;
-            lblScanInstructions.Text = "Upload a receipt to extract its text and add the expense.";
-
-            // Upload title
-            lblUploadTitle.AutoSize = true;
-            lblUploadTitle.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            lblUploadTitle.ForeColor = Color.FromArgb(70, 78, 73);
-            lblUploadTitle.Location = new Point(28, 94);
-            lblUploadTitle.Name = "lblUploadTitle";
-            lblUploadTitle.Size = new Size(93, 15);
-            lblUploadTitle.TabIndex = 1;
-            lblUploadTitle.Text = "1. Upload receipt";
-
-            // Upload button
-            btnUploadReceipt.BackColor = Color.FromArgb(232, 235, 229);
-            btnUploadReceipt.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
-            btnUploadReceipt.FlatStyle = FlatStyle.Flat;
-            btnUploadReceipt.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            btnUploadReceipt.ForeColor = Color.FromArgb(54, 76, 61);
-            btnUploadReceipt.Location = new Point(143, 87);
-            btnUploadReceipt.Name = "btnUploadReceipt";
-            btnUploadReceipt.Size = new Size(100, 30);
-            btnUploadReceipt.TabIndex = 2;
-            btnUploadReceipt.Text = "Browse";
-            btnUploadReceipt.UseVisualStyleBackColor = false;
-
-            // Preview title
-            lblPreviewTitle.AutoSize = true;
-            lblPreviewTitle.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-            lblPreviewTitle.ForeColor = Color.FromArgb(43, 52, 48);
-            lblPreviewTitle.Location = new Point(28, 139);
-            lblPreviewTitle.Name = "lblPreviewTitle";
-            lblPreviewTitle.Size = new Size(119, 19);
-            lblPreviewTitle.TabIndex = 3;
-            lblPreviewTitle.Text = "2. Receipt preview";
-
-            // Receipt picture
-            picReceipt.BackColor = Color.White;
-            picReceipt.BorderStyle = BorderStyle.FixedSingle;
-            picReceipt.Location = new Point(28, 168);
-            picReceipt.Name = "picReceipt";
-            picReceipt.Size = new Size(300, 200);
-            picReceipt.SizeMode = PictureBoxSizeMode.Zoom;
-            picReceipt.TabIndex = 4;
-            picReceipt.TabStop = false;
-
-            // Extracted text title
-            lblExtractedTitle.AutoSize = true;
-            lblExtractedTitle.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-            lblExtractedTitle.ForeColor = Color.FromArgb(43, 52, 48);
-            lblExtractedTitle.Location = new Point(355, 139);
-            lblExtractedTitle.Name = "lblExtractedTitle";
-            lblExtractedTitle.Size = new Size(116, 19);
-            lblExtractedTitle.TabIndex = 5;
-            lblExtractedTitle.Text = "3. Detected text";
-
-            // Extracted text
-            txtExtractedText.BackColor = Color.White;
-            txtExtractedText.BorderStyle = BorderStyle.FixedSingle;
-            txtExtractedText.Font = new Font("Consolas", 9F);
-            txtExtractedText.Location = new Point(355, 168);
-            txtExtractedText.Multiline = true;
-            txtExtractedText.Name = "txtExtractedText";
-            txtExtractedText.ReadOnly = true;
-            txtExtractedText.ScrollBars = ScrollBars.Vertical;
-            txtExtractedText.Size = new Size(345, 200);
-            txtExtractedText.TabIndex = 6;
-
-            // Scan status
+            // 
+            // lblScanStatus
+            // 
             lblScanStatus.AutoSize = true;
             lblScanStatus.Font = new Font("Segoe UI", 8.5F);
             lblScanStatus.ForeColor = Color.FromArgb(117, 124, 118);
-            lblScanStatus.Location = new Point(28, 403);
+            lblScanStatus.Location = new Point(52, 860);
+            lblScanStatus.Margin = new Padding(6, 0, 6, 0);
             lblScanStatus.Name = "lblScanStatus";
-            lblScanStatus.Size = new Size(128, 15);
+            lblScanStatus.Size = new Size(225, 31);
             lblScanStatus.TabIndex = 9;
             lblScanStatus.Text = "No receipt uploaded";
-
-            // Detect text
-            btnExtractText.BackColor = Color.FromArgb(232, 235, 229);
-            btnExtractText.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
-            btnExtractText.FlatStyle = FlatStyle.Flat;
-            btnExtractText.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            btnExtractText.ForeColor = Color.FromArgb(54, 76, 61);
-            btnExtractText.Location = new Point(355, 390);
-            btnExtractText.Name = "btnExtractText";
-            btnExtractText.Size = new Size(105, 34);
-            btnExtractText.TabIndex = 7;
-            btnExtractText.Text = "Detect Text";
-            btnExtractText.UseVisualStyleBackColor = false;
-
-            // Clear scan
+            // 
+            // btnClearScan
+            // 
             btnClearScan.BackColor = Color.FromArgb(232, 235, 229);
             btnClearScan.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
             btnClearScan.FlatStyle = FlatStyle.Flat;
             btnClearScan.Font = new Font("Segoe UI", 9F);
             btnClearScan.ForeColor = Color.FromArgb(65, 73, 68);
-            btnClearScan.Location = new Point(474, 390);
+            btnClearScan.Location = new Point(880, 832);
+            btnClearScan.Margin = new Padding(6, 6, 6, 6);
             btnClearScan.Name = "btnClearScan";
-            btnClearScan.Size = new Size(90, 34);
+            btnClearScan.Size = new Size(167, 73);
             btnClearScan.TabIndex = 8;
             btnClearScan.Text = "Clear";
             btnClearScan.UseVisualStyleBackColor = false;
-
             // 
-            // Add controls and finish
+            // btnExtractText
             // 
+            btnExtractText.BackColor = Color.FromArgb(232, 235, 229);
+            btnExtractText.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
+            btnExtractText.FlatStyle = FlatStyle.Flat;
+            btnExtractText.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            btnExtractText.ForeColor = Color.FromArgb(54, 76, 61);
+            btnExtractText.Location = new Point(659, 832);
+            btnExtractText.Margin = new Padding(6, 6, 6, 6);
+            btnExtractText.Name = "btnExtractText";
+            btnExtractText.Size = new Size(195, 73);
+            btnExtractText.TabIndex = 7;
+            btnExtractText.Text = "Detect Text";
+            btnExtractText.UseVisualStyleBackColor = false;
+            // 
+            // txtExtractedText
+            // 
+            txtExtractedText.BackColor = Color.White;
+            txtExtractedText.BorderStyle = BorderStyle.FixedSingle;
+            txtExtractedText.Font = new Font("Consolas", 9F);
+            txtExtractedText.Location = new Point(659, 358);
+            txtExtractedText.Margin = new Padding(6, 6, 6, 6);
+            txtExtractedText.Multiline = true;
+            txtExtractedText.Name = "txtExtractedText";
+            txtExtractedText.ReadOnly = true;
+            txtExtractedText.ScrollBars = ScrollBars.Vertical;
+            txtExtractedText.Size = new Size(639, 424);
+            txtExtractedText.TabIndex = 6;
+            // 
+            // lblExtractedTitle
+            // 
+            lblExtractedTitle.AutoSize = true;
+            lblExtractedTitle.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            lblExtractedTitle.ForeColor = Color.FromArgb(43, 52, 48);
+            lblExtractedTitle.Location = new Point(659, 297);
+            lblExtractedTitle.Margin = new Padding(6, 0, 6, 0);
+            lblExtractedTitle.Name = "lblExtractedTitle";
+            lblExtractedTitle.Size = new Size(211, 37);
+            lblExtractedTitle.TabIndex = 5;
+            lblExtractedTitle.Text = "3. Detected text";
+            // 
+            // picReceipt
+            // 
+            picReceipt.BackColor = Color.White;
+            picReceipt.BorderStyle = BorderStyle.FixedSingle;
+            picReceipt.Location = new Point(52, 358);
+            picReceipt.Margin = new Padding(6, 6, 6, 6);
+            picReceipt.Name = "picReceipt";
+            picReceipt.Size = new Size(555, 424);
+            picReceipt.SizeMode = PictureBoxSizeMode.Zoom;
+            picReceipt.TabIndex = 4;
+            picReceipt.TabStop = false;
+            // 
+            // lblPreviewTitle
+            // 
+            lblPreviewTitle.AutoSize = true;
+            lblPreviewTitle.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            lblPreviewTitle.ForeColor = Color.FromArgb(43, 52, 48);
+            lblPreviewTitle.Location = new Point(52, 297);
+            lblPreviewTitle.Margin = new Padding(6, 0, 6, 0);
+            lblPreviewTitle.Name = "lblPreviewTitle";
+            lblPreviewTitle.Size = new Size(238, 37);
+            lblPreviewTitle.TabIndex = 3;
+            lblPreviewTitle.Text = "2. Receipt preview";
+            // 
+            // btnUploadReceipt
+            // 
+            btnUploadReceipt.BackColor = Color.FromArgb(232, 235, 229);
+            btnUploadReceipt.FlatAppearance.BorderColor = Color.FromArgb(210, 216, 207);
+            btnUploadReceipt.FlatStyle = FlatStyle.Flat;
+            btnUploadReceipt.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            btnUploadReceipt.ForeColor = Color.FromArgb(54, 76, 61);
+            btnUploadReceipt.Location = new Point(266, 186);
+            btnUploadReceipt.Margin = new Padding(6, 6, 6, 6);
+            btnUploadReceipt.Name = "btnUploadReceipt";
+            btnUploadReceipt.Size = new Size(186, 64);
+            btnUploadReceipt.TabIndex = 2;
+            btnUploadReceipt.Text = "Browse";
+            btnUploadReceipt.UseVisualStyleBackColor = false;
+            // 
+            // lblUploadTitle
+            // 
+            lblUploadTitle.AutoSize = true;
+            lblUploadTitle.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            lblUploadTitle.ForeColor = Color.FromArgb(70, 78, 73);
+            lblUploadTitle.Location = new Point(52, 201);
+            lblUploadTitle.Margin = new Padding(6, 0, 6, 0);
+            lblUploadTitle.Name = "lblUploadTitle";
+            lblUploadTitle.Size = new Size(197, 32);
+            lblUploadTitle.TabIndex = 1;
+            lblUploadTitle.Text = "1. Upload receipt";
+            // 
+            // lblScanInstructions
+            // 
+            lblScanInstructions.AutoSize = true;
+            lblScanInstructions.Font = new Font("Segoe UI", 9F);
+            lblScanInstructions.ForeColor = Color.FromArgb(117, 124, 118);
+            lblScanInstructions.Location = new Point(52, 119);
+            lblScanInstructions.Margin = new Padding(6, 0, 6, 0);
+            lblScanInstructions.Name = "lblScanInstructions";
+            lblScanInstructions.Size = new Size(610, 32);
+            lblScanInstructions.TabIndex = 0;
+            lblScanInstructions.Text = "Upload a receipt to extract its text and add the expense.";
+            // 
+            // AddExpenseForm
+            // 
+            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(247, 246, 242);
+            ClientSize = new Size(1411, 1088);
             Controls.Add(tabExpense);
-
+            Font = new Font("Segoe UI", 9F);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(6, 6, 6, 6);
+            MaximizeBox = false;
+            Name = "AddExpenseForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Add Expense";
             tabExpense.ResumeLayout(false);
             tabManual.ResumeLayout(false);
             tabManual.PerformLayout();
