@@ -210,7 +210,12 @@ namespace ExpenseTracker
                 btnExtractText.Enabled = false;
 
                 IronTesseract ocr = new IronTesseract();
-                OcrResult result = ocr.Read(scanReceiptPath);
+                OcrInput input = new OcrInput();
+                input.LoadImage(scanReceiptPath);
+                input.Deskew();
+                input.DeNoise();
+
+                OcrResult result = ocr.Read(input);
                 string cleanedText = CleanOcrText(result.Text);
                 MessageBox.Show(cleanedText, "OCR Result");
 
@@ -385,29 +390,21 @@ namespace ExpenseTracker
                 }
             }
 
-            decimal itemSum = 0m;
-            foreach (string rawLine in lines)
+            MatchCollection matches = Regex.Matches(text, @"(\d+\.\d{2})");
+            decimal maxAmount = 0m;
+
+            foreach (Match match in matches)
             {
-                string line = Regex.Replace(rawLine.Trim(), @"\s+", " ");
-                string lower = line.ToLowerInvariant();
-
-                if (lower.Contains("subtotal") || lower.Contains("tax") ||
-                    lower.Contains("change") || lower.Contains("cash") ||
-                    lower.Contains("debit") || lower.Contains("credit") ||
-                    lower.Contains("visa") || lower.Contains("mastercard"))
+                if (decimal.TryParse(match.Groups[1].Value, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value))
                 {
-                    continue;
-                }
-
-                Match priceMatch = Regex.Match(line, @"(\d+\.\d{2})\s*,?$");
-                if (priceMatch.Success &&
-                    decimal.TryParse(priceMatch.Groups[1].Value, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal priceVal))
-                {
-                    itemSum += priceVal;
+                    if (value > maxAmount)
+                    {
+                        maxAmount = value;
+                    }
                 }
             }
 
-            return itemSum;
+            return maxAmount;
         }
 
         private string ExtractSummaryItems(string text)
@@ -418,7 +415,16 @@ namespace ExpenseTracker
             foreach (string rawLine in lines)
             {
                 string line = Regex.Replace(rawLine.Trim(), @"\s+", " ");
-                if (string.IsNullOrWhiteSpace(line) || !line.Any(char.IsLetterOrDigit))
+                string lower = line.ToLowerInvariant();
+
+                if (lower.Contains("total") || lower.Contains("subtotal") ||
+                    lower.Contains("tax") || lower.Contains("change") ||
+                    lower.Contains("cash") || lower.Contains("debit") ||
+                    lower.Contains("credit") || lower.Contains("visa") ||
+                    lower.Contains("mastercard") || lower.Contains("thank you") ||
+                    lower.Contains("save money") || lower.Contains("store #") ||
+                    lower.Contains("tamiami") || lower.Contains("sarasota") ||
+                    Regex.IsMatch(line, @"^\(?\d{3}\)?[-\s]?\d{3}[-\s]?\d{4}$"))
                 {
                     continue;
                 }
@@ -430,22 +436,19 @@ namespace ExpenseTracker
                     string itemName = line.Substring(0, priceMatch.Index).Trim();
                     itemName = Regex.Replace(itemName, @"\(\d+\)\s*\d+\.\d{2}$", "").Trim();
 
-                    if (!string.IsNullOrWhiteSpace(itemName))
+                    if (itemName.Any(char.IsLetter))
                     {
                         items.Add($"{itemName} (${price})");
                     }
-                    else
-                    {
-                        items.Add($"${price}");
-                    }
                 }
-                else
+                else if (line.Length >= 3 && line.Count(char.IsLetter) >= 3 &&
+                         !lower.StartsWith("walmart"))
                 {
                     items.Add(line);
                 }
             }
 
-            return items.Count > 0 ? string.Join(" | ", items) : "No text detected";
+            return items.Count > 0 ? string.Join(", ", items) : "No line items detected";
         }
     }
 }
